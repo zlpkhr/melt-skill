@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Golden example: crossfade between two clips with audio.
+
+  Uses the synthetic blue_3s.mp4 and red_3s.mp4 in _assets/.
+  Each clip is 90 frames (3s at 30fps). They overlap for 30 frames; the
+  total timeline is 150 frames (5s).
+
+  Render:
+    cd skills/mlt-video/references/examples
+    melt 04-crossfade.mlt -consumer avformat:/tmp/crossfade.mp4 \
+      vcodec=libx264 acodec=aac crf=20 movflags=+faststart
+-->
+<mlt LC_NUMERIC="C">
+  <profile description="1080p30" width="1920" height="1080"
+           frame_rate_num="30" frame_rate_den="1" progressive="1"
+           sample_aspect_num="1" sample_aspect_den="1"
+           display_aspect_num="16" display_aspect_den="9"
+           colorspace="709"/>
+
+  <producer id="A" mlt_service="avformat">
+    <property name="resource">_assets/blue_3s.mp4</property>
+  </producer>
+  <producer id="B" mlt_service="avformat">
+    <property name="resource">_assets/red_3s.mp4</property>
+  </producer>
+
+  <playlist id="track0">
+    <entry producer="A" in="0" out="89"/>     <!-- blue: frames 0..89 -->
+  </playlist>
+  <playlist id="track1">
+    <blank length="60"/>                       <!-- silent until frame 60 -->
+    <entry producer="B" in="0" out="89"/>     <!-- red: frames 60..149 -->
+  </playlist>
+
+  <tractor id="main">
+    <multitrack>
+      <track producer="track0"/>
+      <track producer="track1"/>
+    </multitrack>
+    <!-- 30-frame dissolve between frames 60..89 -->
+    <transition mlt_service="luma" in="60" out="89" a_track="0" b_track="1"/>
+  </tractor>
+</mlt>

@@ -1,0 +1,675 @@
+[
+  {
+    "raw": "---\nschema_version: 7.0\ntype: transition\nidentifier: qtblend\ntitle: Composite and transform\nversion: 4\ncopyright: \"Meltytech, LLC\"\ncreator: Jean-Baptiste Mardelle\nlicense: LGPLv2.1\nlanguage: en\ntags:\n  - Video\ndescription: A transition allowing compositing and transform.\nparameters:\n  - identifier: rect\n    title: Rectangle\n    type: rect\n    description: Keyframable rectangle specification.\n    mutable: yes\n    argument: yes\n  - identifier: distort\n    title: Ignore aspect ratio\n    description: Determines whether the image aspect ratio will be distorted while scaling to completely fill the geometry rectangle.\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: compositing\n    title: Composition mode\n    description: The Porter-Duff operation or SVG 1.2 blend mode to use.\n    type: integer\n    mutable: yes\n    values:\n      - 0 (source over)\n      - 1 (destination over)\n      - 2 (clear)\n      - 3 (source)\n      - 4 (destination)\n      - 5 (source in)\n      - 6 (destination in)\n      - 7 (source out)\n      - 8 (destination out)\n      - 9 (source atop)\n      - 10 (destination atop)\n      - 11 (xor)\n      - 12 (plus)\n      - 13 (multiply)\n      - 14 (screen)\n      - 15 (overlay)\n      - 16 (darken)\n      - 17 (lighten)\n      - 18 (color dodge)\n      - 19 (color burn)\n      - 20 (hard light)\n      - 21 (soft light)\n      - 22 (difference)\n      - 23 (exclusion)\n    default: 0\n    minimum: 0\n    maximum: 23\n    widget: combo\n  - identifier: rotation\n    title: Rotation angle\n    description: Angle for rotation.\n    type: float\n    default: 1\n    minimum: 0\n    maximum: 360\n    mutable: yes\n    unit: degrees\n  - identifier: rotate_center\n    title: Rotate from center\n    type: integer\n    description: \"Process the rotation from center if set, otherwise from top left corner\"\n    minimum: 0\n    maximum: 1\n    mutable: yes\n    widget: checkbox\n...\n",
+    "schema_version": "7.0",
+    "type": "transition",
+    "identifier": "qtblend",
+    "title": "Composite and transform",
+    "version": "4",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Jean-Baptiste Mardelle",
+    "license": "LGPLv2.1",
+    "language": "en",
+    "description": "A transition allowing compositing and transform.",
+    "has_parameters": true,
+    "parameters": [
+      {
+        "identifier": "rect",
+        "title": "Rectangle",
+        "type": "rect",
+        "description": "Keyframable rectangle specification.",
+        "mutable": "yes",
+        "argument": "yes"
+      },
+      {
+        "identifier": "distort",
+        "title": "Ignore aspect ratio",
+        "description": "Determines whether the image aspect ratio will be distorted while scaling to completely fill the geometry rectangle.",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "compositing",
+        "title": "Composition mode",
+        "description": "The Porter-Duff operation or SVG 1.2 blend mode to use.",
+        "type": "integer",
+        "mutable": "yes",
+        "default": "0",
+        "minimum": "0",
+        "maximum": "23",
+        "widget": "combo"
+      },
+      {
+        "identifier": "rotation",
+        "title": "Rotation angle",
+        "description": "Angle for rotation.",
+        "type": "float",
+        "default": "1",
+        "minimum": "0",
+        "maximum": "360",
+        "mutable": "yes",
+        "unit": "degrees"
+      },
+      {
+        "identifier": "rotate_center",
+        "title": "Rotate from center",
+        "type": "integer",
+        "description": "\"Process the rotation from center if set, otherwise from top left corner\"",
+        "minimum": "0",
+        "maximum": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      }
+    ],
+    "name": "qtblend"
+  },
+  {
+    "raw": "---\nschema_version: 0.1\ntype: transition\nidentifier: vqm\ntitle: Video Quality Measurement\nversion: 2\ncopyright: \"Meltytech, LLC\"\ncreator: Dan Dennedy\nlicense: GPLv3\nlanguage: en\ndescription: This performs the PSNR and SSIM video quality measurements by comparing the B frames to the reference frame A. It outputs the numbers to stdout in space-delimited format for easy by another tool. The bottom half of the B frame is placed below the top half of the A frame for visual comparison.\ntags:\n  - Video\nparameters:\n  - identifier: render\n    title: Render\n    description: Render a line between top and bottom halves and the values atop the video.\n    type: integer\n    default: 0\n    minimum: 0\n    maximum: 1\n    widget: checkbox\n...\n",
+    "schema_version": "0.1",
+    "type": "transition",
+    "identifier": "vqm",
+    "title": "Video Quality Measurement",
+    "version": "2",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Dan Dennedy",
+    "license": "GPLv3",
+    "language": "en",
+    "description": "This performs the PSNR and SSIM video quality measurements by comparing the B frames to the reference frame A. It outputs the numbers to stdout in space-delimited format for easy by another tool. The bottom half of the B frame is placed below the top half of the A frame for visual comparison.",
+    "has_parameters": true,
+    "parameters": [
+      {
+        "identifier": "render",
+        "title": "Render",
+        "description": "Render a line between top and bottom halves and the values atop the video.",
+        "type": "integer",
+        "default": "0",
+        "minimum": "0",
+        "maximum": "1",
+        "widget": "checkbox"
+      }
+    ],
+    "name": "vqm"
+  },
+  {
+    "raw": "---\nschema_version: 7.0\ntype: transition\nidentifier: affine\ntitle: Transform\nversion: 8\ncopyright: \"Meltytech, LLC\"\ncreator: Charles Yates\ncontributor:\n  - Dan Dennedy\nlicense: LGPLv2.1\nlanguage: en\ntags:\n  - Video\nparameters:\n  - identifier: distort\n    title: Ignore aspect ratio\n    description: Determines whether the image aspect ratio will be distorted while scaling to completely fill the rectangle.\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: fill\n    title: Fill rectangle\n    description: \"Determines whether the image will be scaled up to fill the rectangle. Otherwise, if the B frame image fits within the rectangle, it will not be scaled. If 0, and the B frame image exceeds the rectangle, then it is scaled down to fit within the rectangle.\"\n    type: boolean\n    default: 1\n    mutable: yes\n    widget: checkbox\n  - identifier: repeat_off\n    title: Disable looping\n    description: \"When animating properties with keyframes, whether to repeat the animation after it reaches the last key frame.\"\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: mirror_off\n    title: Disable ping-pong\n    description: \"When animating properties with keyframes and repeat_off=0, whether the animation alternates between reverses and forwards for each repetition.\"\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: cycle\n    title: Period\n    description: \"The duration to use when interpreting key frames for animation. If 0, the default, the transition length is used. If in range (0, 1), a percentage of transition length; otherwise, the number of frames.\"\n    type: float\n    default: 0\n    mutable: yes\n  - identifier: keyed\n    title: Key-framed\n    description: \"Whether rotate, shear, and offset are key-framed or not.\"\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: ox\n    title: Horizontal offset\n    type: float\n    minimum: 0\n    default: 0\n    mutable: yes\n    animation: yes\n    unit: pixels\n  - identifier: oy\n    title: Vertical offset\n    type: float\n    minimum: 0\n    default: 0\n    mutable: yes\n    animation: yes\n    unit: pixels\n  - identifier: rotate_x\n    title: Rotate on X axis\n    description: \"Animate rotation around the X axis. If keyed=0, the amount to rotate per frame.\"\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n  - identifier: rotate_y\n    title: Rotate on Y axis\n    description: \"Animate rotation around the Y axis. If keyed=0, the amount to rotate per frame.\"\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n  - identifier: rotate_z\n    title: Rotate on Z axis\n    description: \"Animate rotation around the Z axis. If keyed=0, the amount to rotate per frame.\"\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n  - identifier: fix_rotate_x\n    title: X axis rotation\n    description: Fixed amount of rotation around the X axis.\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: fix_rotate_y\n    title: Y axis rotation\n    description: Fixed amount of rotation around the Y axis.\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: fix_rotate_z\n    title: Z axis rotation\n    description: Fixed amount of rotation around the Z axis.\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: shear_x\n    title: Shear along X axis\n    description: \"Animate shear along the X axis. If keyed=0, the shear angle increment per frame.\"\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n  - identifier: shear_y\n    title: Shear along Y axis\n    description: \"Animate shear along the Y axis. If keyed=0, the shear angle increment per frame.\"\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n  - identifier: shear_z\n    title: Shear along Z axis\n    description: \"Animate shear along the Z axis. If keyed=0, the shear angle increment per frame.\"\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n  - identifier: fix_shear_x\n    title: X axis shear\n    description: Fixed amount of shear along the X axis.\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: fix_shear_y\n    title: Y axis shear\n    description: Fixed amount of shear along the Y axis.\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: fix_shear_z\n    title: Z axis shear\n    description: Fixed amount of shear along the Z axis.\n    type: float\n    unit: degrees\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: mirror\n    title: Ping-pong\n    description: \"When animating properties with key frames, whether the animation should behave with a ping-pong effect once over the duration of the transition. It will run in the forward direction over the first half the transition and in the reverse direction over the second half.\"\n    type: boolean\n  - identifier: scale\n    title: Scale\n    description: Whether to automatic upscale B frame image to ensure the rectangle is filled.\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: scale_x\n    title: Horizontal scale\n    description: A scale factor applied along the X axis.\n    type: float\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: scale_y\n    title: Vertical scale\n    description: A scale factor applied along the Y axis.\n    type: float\n    default: 0\n    mutable: yes\n    animation: yes\n  - identifier: invert_scale\n    title: Invert Scale\n    description: Whether to invert the scale_x and scale_y values. This is helpful to make animation interpolation sane because otherwise the scale values do not animate linearly.\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: b_alpha\n    title: Affect alpha channel\n    description: \"Whether to use the B frame's alpha channel in transformations for the output, The affine filter sets this to 1 by default. Basically, this tells the blend function to use the Porter-Duff atop mode instead of the default over.\"\n    type: boolean\n    default: 0\n    mutable: yes\n  - identifier: halign\n    title: Horizontal alignment\n    description: Set the horizontal alignment within the rectangle.\n    type: string\n    default: left\n    values:\n      - left\n      - center\n      - right\n    mutable: yes\n    widget: combo\n  - identifier: valign\n    title: Vertical alignment\n    description: Set the vertical alignment within the rectangle.\n    type: string\n    default: top\n    values:\n      - top\n      - middle\n      - bottom\n    mutable: yes\n    widget: combo\n  - identifier: threads\n    title: Thread count\n    description: \"Use 0 to use the slice count, which defaults to the number of detected CPUs. Otherwise, set the number of threads to use up to the slice count.\"\n    minimum: 0\n    default: 0\n  - identifier: rect\n    argument: yes\n    title: Rectangle\n    description: \"This specifies the size and position of the image. The format of this is \\\"X/Y:WxH[:opacity]\\\" and can be animated with key frames. If you use percentages you must use them for every field in the above format. For example, you cannot mix and match usage of absolute coordinates and percentages for size and opacity.\"\n    type: rect\n    default: \"0%/0%:100%x100%:100%\"\n    readonly: no\n    mutable: yes\n    animation: yes\n  - identifier: b_scaled\n    title: Do not use full resolution of B frame\n    type: boolean\n    default: 0\n    mutable: yes\n...\n",
+    "schema_version": "7.0",
+    "type": "transition",
+    "identifier": "affine",
+    "title": "Transform",
+    "version": "8",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Charles Yates",
+    "license": "LGPLv2.1",
+    "language": "en",
+    "has_parameters": true,
+    "parameters": [
+      {
+        "identifier": "distort",
+        "title": "Ignore aspect ratio",
+        "description": "Determines whether the image aspect ratio will be distorted while scaling to completely fill the rectangle.",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "fill",
+        "title": "Fill rectangle",
+        "description": "\"Determines whether the image will be scaled up to fill the rectangle. Otherwise, if the B frame image fits within the rectangle, it will not be scaled. If 0, and the B frame image exceeds the rectangle, then it is scaled down to fit within the rectangle.\"",
+        "type": "boolean",
+        "default": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "repeat_off",
+        "title": "Disable looping",
+        "description": "\"When animating properties with keyframes, whether to repeat the animation after it reaches the last key frame.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "mirror_off",
+        "title": "Disable ping-pong",
+        "description": "\"When animating properties with keyframes and repeat_off=0, whether the animation alternates between reverses and forwards for each repetition.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "cycle",
+        "title": "Period",
+        "description": "\"The duration to use when interpreting key frames for animation. If 0, the default, the transition length is used. If in range (0, 1), a percentage of transition length; otherwise, the number of frames.\"",
+        "type": "float",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "keyed",
+        "title": "Key-framed",
+        "description": "\"Whether rotate, shear, and offset are key-framed or not.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "ox",
+        "title": "Horizontal offset",
+        "type": "float",
+        "minimum": "0",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes",
+        "unit": "pixels"
+      },
+      {
+        "identifier": "oy",
+        "title": "Vertical offset",
+        "type": "float",
+        "minimum": "0",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes",
+        "unit": "pixels"
+      },
+      {
+        "identifier": "rotate_x",
+        "title": "Rotate on X axis",
+        "description": "\"Animate rotation around the X axis. If keyed=0, the amount to rotate per frame.\"",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "rotate_y",
+        "title": "Rotate on Y axis",
+        "description": "\"Animate rotation around the Y axis. If keyed=0, the amount to rotate per frame.\"",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "rotate_z",
+        "title": "Rotate on Z axis",
+        "description": "\"Animate rotation around the Z axis. If keyed=0, the amount to rotate per frame.\"",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "fix_rotate_x",
+        "title": "X axis rotation",
+        "description": "Fixed amount of rotation around the X axis.",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "fix_rotate_y",
+        "title": "Y axis rotation",
+        "description": "Fixed amount of rotation around the Y axis.",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "fix_rotate_z",
+        "title": "Z axis rotation",
+        "description": "Fixed amount of rotation around the Z axis.",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "shear_x",
+        "title": "Shear along X axis",
+        "description": "\"Animate shear along the X axis. If keyed=0, the shear angle increment per frame.\"",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "shear_y",
+        "title": "Shear along Y axis",
+        "description": "\"Animate shear along the Y axis. If keyed=0, the shear angle increment per frame.\"",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "shear_z",
+        "title": "Shear along Z axis",
+        "description": "\"Animate shear along the Z axis. If keyed=0, the shear angle increment per frame.\"",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "fix_shear_x",
+        "title": "X axis shear",
+        "description": "Fixed amount of shear along the X axis.",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "fix_shear_y",
+        "title": "Y axis shear",
+        "description": "Fixed amount of shear along the Y axis.",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "fix_shear_z",
+        "title": "Z axis shear",
+        "description": "Fixed amount of shear along the Z axis.",
+        "type": "float",
+        "unit": "degrees",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "mirror",
+        "title": "Ping-pong",
+        "description": "\"When animating properties with key frames, whether the animation should behave with a ping-pong effect once over the duration of the transition. It will run in the forward direction over the first half the transition and in the reverse direction over the second half.\"",
+        "type": "boolean"
+      },
+      {
+        "identifier": "scale",
+        "title": "Scale",
+        "description": "Whether to automatic upscale B frame image to ensure the rectangle is filled.",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "scale_x",
+        "title": "Horizontal scale",
+        "description": "A scale factor applied along the X axis.",
+        "type": "float",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "scale_y",
+        "title": "Vertical scale",
+        "description": "A scale factor applied along the Y axis.",
+        "type": "float",
+        "default": "0",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "invert_scale",
+        "title": "Invert Scale",
+        "description": "Whether to invert the scale_x and scale_y values. This is helpful to make animation interpolation sane because otherwise the scale values do not animate linearly.",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "b_alpha",
+        "title": "Affect alpha channel",
+        "description": "\"Whether to use the B frame's alpha channel in transformations for the output, The affine filter sets this to 1 by default. Basically, this tells the blend function to use the Porter-Duff atop mode instead of the default over.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "halign",
+        "title": "Horizontal alignment",
+        "description": "Set the horizontal alignment within the rectangle.",
+        "type": "string",
+        "default": "left",
+        "mutable": "yes",
+        "widget": "combo"
+      },
+      {
+        "identifier": "valign",
+        "title": "Vertical alignment",
+        "description": "Set the vertical alignment within the rectangle.",
+        "type": "string",
+        "default": "top",
+        "mutable": "yes",
+        "widget": "combo"
+      },
+      {
+        "identifier": "threads",
+        "title": "Thread count",
+        "description": "\"Use 0 to use the slice count, which defaults to the number of detected CPUs. Otherwise, set the number of threads to use up to the slice count.\"",
+        "minimum": "0",
+        "default": "0"
+      },
+      {
+        "identifier": "rect",
+        "argument": "yes",
+        "title": "Rectangle",
+        "description": "\"This specifies the size and position of the image. The format of this is \\\"X/Y:WxH[:opacity]\\\" and can be animated with key frames. If you use percentages you must use them for every field in the above format. For example, you cannot mix and match usage of absolute coordinates and percentages for size and opacity.\"",
+        "type": "rect",
+        "default": "\"0%/0%:100%x100%:100%\"",
+        "readonly": "no",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "b_scaled",
+        "title": "Do not use full resolution of B frame",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes"
+      }
+    ],
+    "name": "affine"
+  },
+  {
+    "raw": "---\nschema_version: 7.0\ntype: transition\nidentifier: composite\ntitle: \"Composite (*DEPRECATED*)\"\nversion: 2\ncopyright: \"Meltytech, LLC\"\ncreator: Dan Dennedy\nlicense: LGPLv2.1\nlanguage: en\ntags:\n  - Video\ndescription: A key-framable alpha-channel compositor for two frames.\nnotes: |\n       Deprecated: use \"affine\" or \"qtblend\" instead. Performs dissolves and luma wipes in addition to alpha compositing.\n       By default, the aspect ratio of the B frame is respected and the size portion of the geometry specification simply defines a bounding rectangle.\n       This performs field-based rendering unless the A frame property \"progressive\" or \"consumer_progressive\" or the transition property \"progressive\" is set to 1.\nbugs:\n  - Assumes lower field first during field rendering.\nparameters:\n  - identifier: factory\n    title: Factory\n    type: string\n    description: The name of a factory service used as a non-PGM producer loader.\n    default: loader\n  - identifier: geometry\n    argument: yes\n    title: Geometry\n    type: rect\n    description: A possibly keyframed rectangle\n    mutable: yes\n    animation: yes\n  - identifier: progressive\n    title: Progressive\n    description: Enable or disable field-based rendering.\n    type: integer\n    minimum: 0\n    maximum: 1\n    mutable: yes\n    widget: checkbox\n  - identifier: distort\n    title: Allow distorted scaling\n    description: \"When set, causes the B frame image to fill the WxH completely with no regard to B's aspect ratio.\"\n    type: integer\n    default: 0\n    minimum: 0\n    maximum: 1\n    mutable: yes\n    widget: checkbox\n  - identifier: crop_to_fill\n    title: Fill by cropping\n    description: \"When set, causes the B frame image to fill the WxH completely by cropping edges in order to maintain B's aspect ratio.\"\n    type: integer\n    default: 0\n    minimum: 0\n    maximum: 1\n    mutable: yes\n    widget: checkbox\n  - identifier: halign\n    title: Horizontal alignment\n    description: \"When not distorting, set the horizontal alignment of B within the geometry rectangle.\"\n    type: string\n    default: left\n    values:\n      - left\n      - centre\n      - right\n    mutable: yes\n    widget: combo\n  - identifier: valign\n    title: Vertical alignment\n    description: \"When not distorting, set the vertical alignment of B within the geometry rectangle.\"\n    type: string\n    default: top\n    values:\n      - top\n      - middle\n      - bottom\n    mutable: yes\n    widget: combo\n  - identifier: luma\n    title: Luma map\n    description: The luma map file name.\n    type: string\n    mutable: yes\n    widget: fileopen\n  - identifier: softness\n    title: Softness\n    description: \"Only when using a luma map, how soft to make the edges between A and B.\"\n    type: float\n    default: 0.0\n    minimum: 0.0\n    maximum: 1.0\n    mutable: yes\n  - identifier: \"luma.*\"\n    title: Luma producer\n    description: 'Properties may be set on the encapsulated producer. Any property starting with \"luma.\" is passed to the non-PGM luma producer.'\n    readonly: no\n    mutable: yes\n  - identifier: sliced_composite\n    title: Use sliced compositing\n    description: \"Enabling this option will start sliced processing of picture compositing, i.e. some parts of picture processed in different thread\"\n    type: boolean\n    default: 0\n    mutable: yes\n    widget: checkbox\n  - identifier: fill\n    title: Fill geometry\n    description: \"Determines whether the image will be scaled up to fill the geometry. Otherwise, if the B frame image fits within the geometry, it will not be scaled. If 0, and the B frame image exceeds the geometry, then it is scaled down to fit within the geometry.\"\n    type: boolean\n    default: 1\n    mutable: yes\n    widget: checkbox\n  - identifier: invert\n    title: Invert\n    description: Whether to swap the A and B clips\n    type: boolean\n    default: 1\n    mutable: yes\n    widget: checkbox\n  - identifier: crop\n    title: Crop Rectangle\n    type: rect\n    description: Defines a cropping rectangle for the second input\n    mutable: yes\n    animation: yes\n...\n",
+    "schema_version": "7.0",
+    "type": "transition",
+    "identifier": "composite",
+    "title": "\"Composite (*DEPRECATED*)\"",
+    "version": "2",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Dan Dennedy",
+    "license": "LGPLv2.1",
+    "language": "en",
+    "description": "A key-framable alpha-channel compositor for two frames.",
+    "notes": "|",
+    "has_parameters": true,
+    "parameters": [
+      {
+        "identifier": "factory",
+        "title": "Factory",
+        "type": "string",
+        "description": "The name of a factory service used as a non-PGM producer loader.",
+        "default": "loader"
+      },
+      {
+        "identifier": "geometry",
+        "argument": "yes",
+        "title": "Geometry",
+        "type": "rect",
+        "description": "A possibly keyframed rectangle",
+        "mutable": "yes",
+        "animation": "yes"
+      },
+      {
+        "identifier": "progressive",
+        "title": "Progressive",
+        "description": "Enable or disable field-based rendering.",
+        "type": "integer",
+        "minimum": "0",
+        "maximum": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "distort",
+        "title": "Allow distorted scaling",
+        "description": "\"When set, causes the B frame image to fill the WxH completely with no regard to B's aspect ratio.\"",
+        "type": "integer",
+        "default": "0",
+        "minimum": "0",
+        "maximum": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "crop_to_fill",
+        "title": "Fill by cropping",
+        "description": "\"When set, causes the B frame image to fill the WxH completely by cropping edges in order to maintain B's aspect ratio.\"",
+        "type": "integer",
+        "default": "0",
+        "minimum": "0",
+        "maximum": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "halign",
+        "title": "Horizontal alignment",
+        "description": "\"When not distorting, set the horizontal alignment of B within the geometry rectangle.\"",
+        "type": "string",
+        "default": "left",
+        "mutable": "yes",
+        "widget": "combo"
+      },
+      {
+        "identifier": "valign",
+        "title": "Vertical alignment",
+        "description": "\"When not distorting, set the vertical alignment of B within the geometry rectangle.\"",
+        "type": "string",
+        "default": "top",
+        "mutable": "yes",
+        "widget": "combo"
+      },
+      {
+        "identifier": "luma",
+        "title": "Luma map",
+        "description": "The luma map file name.",
+        "type": "string",
+        "mutable": "yes",
+        "widget": "fileopen"
+      },
+      {
+        "identifier": "softness",
+        "title": "Softness",
+        "description": "\"Only when using a luma map, how soft to make the edges between A and B.\"",
+        "type": "float",
+        "default": "0.0",
+        "minimum": "0.0",
+        "maximum": "1.0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "\"luma.*\"",
+        "title": "Luma producer",
+        "description": "'Properties may be set on the encapsulated producer. Any property starting with \"luma.\" is passed to the non-PGM luma producer.'",
+        "readonly": "no",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "sliced_composite",
+        "title": "Use sliced compositing",
+        "description": "\"Enabling this option will start sliced processing of picture compositing, i.e. some parts of picture processed in different thread\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "fill",
+        "title": "Fill geometry",
+        "description": "\"Determines whether the image will be scaled up to fill the geometry. Otherwise, if the B frame image fits within the geometry, it will not be scaled. If 0, and the B frame image exceeds the geometry, then it is scaled down to fit within the geometry.\"",
+        "type": "boolean",
+        "default": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "invert",
+        "title": "Invert",
+        "description": "Whether to swap the A and B clips",
+        "type": "boolean",
+        "default": "1",
+        "mutable": "yes",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "crop",
+        "title": "Crop Rectangle",
+        "type": "rect",
+        "description": "Defines a cropping rectangle for the second input",
+        "mutable": "yes",
+        "animation": "yes"
+      }
+    ],
+    "name": "composite"
+  },
+  {
+    "raw": "---\nschema_version: 0.3\ntype: transition\nidentifier: luma\ntitle: Wipe\nversion: 2\ncopyright: \"Meltytech, LLC\"\ncreator: Dan Dennedy\nlicense: LGPLv2.1\nlanguage: en\ntags:\n  - Video\ndescription: |\n             A generic dissolve and wipe transition processor.\n             \"luma\" gets its name from how it uses a grayscale \"map\" file. As the luma value varies over time, a threshold filter is applied to the map to determine what parts of frame A vs. frame B to show. It reads PGM files up to 16 bits! Alternatively, it can use the first frame from any producer that outputs yuv, but it will be limited to the luma gamut of 220 values. This performs field-based rendering unless the A frame property \"progressive\" or \"consumer_progressive\" or the transition property \"progressive\" is set to 1.\nbugs:\n  - Assumes lower field first output.\nparameters:\n  - identifier: resource\n    title: Luma map file\n    type: string\n    description: \"Either PGM or any other producible video. If not supplied, performs a dissolve.\"\n    argument: yes\n  - identifier: factory\n    title: Factory\n    type: string\n    description: The name of a factory service used as a non-PGM producer loader.\n    default: loader\n  - identifier: softness\n    title: Softness\n    type: float\n    mutable: yes\n    description: \"Only when using a luma map, how soft to make the edges between A and B. 0.0 = no softness. 1.0 = too soft.\"\n  - identifier: reverse\n    title: Reverse\n    type: integer\n    mutable: yes\n    description: Reverse the direction of the transition.\n    default: 0\n  - identifier: \"producer.*\"\n    title: Producer\n    mutable: yes\n    description: 'Properties may be set on the encapsulated producer. Any property starting with \"producer.\" is passed to the non-PGM luma producer.'\n    readonly: no\n  - identifier: alpha_over\n    title: Use over-blending on the alpha channel\n    type: boolean\n    default: 0\n    mutable: yes\n  - identifier: fix_background_alpha\n    title: Ensure padding is transparent\n    description: \"This is a fix for version 2 that ensures the background of sources without an alpha channel and aspect ratio that does not match the profile get padding that includes an alpha channel. Basically, this should be the new default behavior, but a property is needed to not unexpectedly change the result of existing projects and scripts.\"\n    type: boolean\n    default: 0\n    mutable: yes\n...\n",
+    "schema_version": "0.3",
+    "type": "transition",
+    "identifier": "luma",
+    "title": "Wipe",
+    "version": "2",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Dan Dennedy",
+    "license": "LGPLv2.1",
+    "language": "en",
+    "description": "|",
+    "has_parameters": true,
+    "parameters": [
+      {
+        "identifier": "resource",
+        "title": "Luma map file",
+        "type": "string",
+        "description": "\"Either PGM or any other producible video. If not supplied, performs a dissolve.\"",
+        "argument": "yes"
+      },
+      {
+        "identifier": "factory",
+        "title": "Factory",
+        "type": "string",
+        "description": "The name of a factory service used as a non-PGM producer loader.",
+        "default": "loader"
+      },
+      {
+        "identifier": "softness",
+        "title": "Softness",
+        "type": "float",
+        "mutable": "yes",
+        "description": "\"Only when using a luma map, how soft to make the edges between A and B. 0.0 = no softness. 1.0 = too soft.\""
+      },
+      {
+        "identifier": "reverse",
+        "title": "Reverse",
+        "type": "integer",
+        "mutable": "yes",
+        "description": "Reverse the direction of the transition.",
+        "default": "0"
+      },
+      {
+        "identifier": "\"producer.*\"",
+        "title": "Producer",
+        "mutable": "yes",
+        "description": "'Properties may be set on the encapsulated producer. Any property starting with \"producer.\" is passed to the non-PGM luma producer.'",
+        "readonly": "no"
+      },
+      {
+        "identifier": "alpha_over",
+        "title": "Use over-blending on the alpha channel",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "fix_background_alpha",
+        "title": "Ensure padding is transparent",
+        "description": "\"This is a fix for version 2 that ensures the background of sources without an alpha channel and aspect ratio that does not match the profile get padding that includes an alpha channel. Basically, this should be the new default behavior, but a property is needed to not unexpectedly change the result of existing projects and scripts.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes"
+      }
+    ],
+    "name": "luma"
+  },
+  {
+    "raw": "---\nschema_version: 7.0\ntype: transition\nidentifier: mix\ntitle: Mix\nversion: 2\ncopyright: \"Meltytech, LLC\"\ncreator: Dan Dennedy\nlicense: LGPLv2.1\nlanguage: en\ntags:\n  - Audio\ndescription: Mix two audio tracks.\nbugs:\n  - Samples from the longer of the two frames are discarded.\nparameters:\n  - identifier: start\n    title: Start\n    argument: yes\n    type: float\n    mutable: yes\n    description: The mix level to apply to the second frame. -1 causes an automatic linear crossfade from 0 to 1. -2 causes an automatic constant-power (equal-power) crossfade from 0 to 1.\n  - identifier: end\n    title: End\n    type: float\n    mutable: yes\n    description: The ending value of the mix level. Mix level will be interpolated from start to end over the in-out range.\n  - identifier: reverse\n    title: Reverse\n    type: boolean\n    mutable: yes\n    description: Set to 1 to reverse the direction of the mix.\n    default: 0\n    widget: checkbox\n  - identifier: combine\n    title: Use an alternative mixing algorithm\n    description: \"Mix using a low pass filter to prevent affecting audio levels. However, this may introduce slight artifacts. This is incompatible with start < 0.\"\n    type: boolean\n    default: 0\n    mutable: yes\n  - identifier: sum\n    title: Mix by simply adding samples\n    description: \"The default mixing algorithm halves the sample values before adding them to absolutely prevent clipping. However, that affects levels. This algorithm simply adds samples and may clip. In many real world scenarios, the signals being mixed typically have headroom in their level and are rarely correlated and thus often will not clip. Also, one can reduce the gain and add a limiter on the mixed output prior to integer quantization to prevent clipping. This mode is incompatible with start < 0.\"\n    type: boolean\n    default: 0\n    mutable: yes\n...\n",
+    "schema_version": "7.0",
+    "type": "transition",
+    "identifier": "mix",
+    "title": "Mix",
+    "version": "2",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Dan Dennedy",
+    "license": "LGPLv2.1",
+    "language": "en",
+    "description": "Mix two audio tracks.",
+    "has_parameters": true,
+    "parameters": [
+      {
+        "identifier": "start",
+        "title": "Start",
+        "argument": "yes",
+        "type": "float",
+        "mutable": "yes",
+        "description": "The mix level to apply to the second frame. -1 causes an automatic linear crossfade from 0 to 1. -2 causes an automatic constant-power (equal-power) crossfade from 0 to 1."
+      },
+      {
+        "identifier": "end",
+        "title": "End",
+        "type": "float",
+        "mutable": "yes",
+        "description": "The ending value of the mix level. Mix level will be interpolated from start to end over the in-out range."
+      },
+      {
+        "identifier": "reverse",
+        "title": "Reverse",
+        "type": "boolean",
+        "mutable": "yes",
+        "description": "Set to 1 to reverse the direction of the mix.",
+        "default": "0",
+        "widget": "checkbox"
+      },
+      {
+        "identifier": "combine",
+        "title": "Use an alternative mixing algorithm",
+        "description": "\"Mix using a low pass filter to prevent affecting audio levels. However, this may introduce slight artifacts. This is incompatible with start < 0.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes"
+      },
+      {
+        "identifier": "sum",
+        "title": "Mix by simply adding samples",
+        "description": "\"The default mixing algorithm halves the sample values before adding them to absolutely prevent clipping. However, that affects levels. This algorithm simply adds samples and may clip. In many real world scenarios, the signals being mixed typically have headroom in their level and are rarely correlated and thus often will not clip. Also, one can reduce the gain and add a limiter on the mixed output prior to integer quantization to prevent clipping. This mode is incompatible with start < 0.\"",
+        "type": "boolean",
+        "default": "0",
+        "mutable": "yes"
+      }
+    ],
+    "name": "mix"
+  },
+  {
+    "raw": "---\nschema_version: 0.1\ntype: transition\nidentifier: matte\ntitle: Matte\nversion: 1\ncopyright: \"Meltytech, LLC\"\ncreator: Maksym Veremeyenko\nlicense: LGPLv2.1\nlanguage: en\ntags:\n  - Video\ndescription: Replace the alpha channel of track A with the luma channel from track B.\nnotes: |\n       Please note that the transition automatically detects if the frame\n       from track B has scaled or non-scaled luma. The frame property\n       \"full_range\" should indicate it.\n       If you need to prepare fill and key (matte) files, you can use melt or\n       ffmpeg to extract alpha channel from existing video:\n       melt sg_gm_2013_clip_title.avi -attach frei0r.alpha0ps 0=0.21 -consumer \\\n         avformat:sg_gm_2013_clip_title.matte_scaled.mp4 crf=10 preset=placebo an=1\n       ffmpeg -i sg_gm_2013_clip_title.avi -vf \"alphaextract\" -pix_fmt \\\n         yuv422p -preset placebo -crf 10 -y sg_gm_2013_clip_title.matte_scaled.mp4\n       Because the example above provides a scaled luma output, the transition\n       performs scaling from [16,235] -> [0, 255].\n       It is possible to create unscaled (full) range:\n       melt sg_gm_2013_clip_title.avi -attach frei0r.alpha0ps 0=0.21 -consumer \\\n         avformat:sg_gm_2013_clip_title.matte_full.mp4 crf=10 preset=placebo an=1 \\\n         mlt_image_format=rgba pix_fmt=yuvj422p\n       ffmpeg -i sg_gm_2013_clip_title.avi -vf \"alphaextract\" -pix_fmt \\\n         yuvj422p -preset placebo -crf 10 -y sg_gm_2013_clip_title.matte_full.mp4\n       The fill can be converted from rgba to yuv422:\n       melt sg_gm_2013_clip_title.avi -consumer avformat:sg_gm_2013_clip_title.fill.mp4 \\\n         crf=10 preset=placebo an=1\n       ffmpeg -i sg_gm_2013_clip_title.avi -pix_fmt yuv422p -preset placebo -crf 10 -y \\\n         sg_gm_2013_clip_title.fill.mp4\n       Putting it all together:\n       melt sg_gm_2013_clip_title.matte_full.mp4 -track noise: -track \\\n         sg_gm_2013_clip_title.fill.mp4 -transition matte a_track=2 \\\n         b_track=0 -transition qtblend a_track=1 b_track=2\n...\n",
+    "schema_version": "0.1",
+    "type": "transition",
+    "identifier": "matte",
+    "title": "Matte",
+    "version": "1",
+    "copyright": "\"Meltytech, LLC\"",
+    "creator": "Maksym Veremeyenko",
+    "license": "LGPLv2.1",
+    "language": "en",
+    "description": "Replace the alpha channel of track A with the luma channel from track B.",
+    "notes": "|",
+    "name": "matte"
+  }
+]

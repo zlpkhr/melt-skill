@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C">
+  <profile description="vertical_1080p30" width="1080" height="1920"
+           frame_rate_num="30" frame_rate_den="1" progressive="1"
+           sample_aspect_num="1" sample_aspect_den="1"
+           display_aspect_num="9" display_aspect_den="16"
+           colorspace="709"/>
+
+  <!-- Background: solid black for entire 240-frame timeline (8s @ 30fps) -->
+  <producer id="bg" mlt_service="color">
+    <property name="resource">#000000</property>
+    <property name="length">240</property>
+  </producer>
+
+  <!-- Title card: white text on black, 60 frames = 2s -->
+  <producer id="title" mlt_service="qtext">
+    <property name="text">TEST SHORT</property>
+    <property name="family">Helvetica</property>
+    <property name="size">160</property>
+    <property name="weight">700</property>
+    <property name="fgcolour">#ffffffff</property>
+    <property name="bgcolour">#000000ff</property>
+    <property name="halign">center</property>
+    <property name="valign">middle</property>
+    <property name="pad">40</property>
+    <property name="length">60</property>
+  </producer>
+
+  <!-- Source clips (16:9 horizontal -> will be reframed to 9:16) -->
+  <producer id="blue" mlt_service="avformat">
+    <property name="resource">/Users/azamat/Code/hf/melt-skill/skills/mlt-video/references/examples/_assets/blue_3s.mp4</property>
+  </producer>
+  <producer id="red" mlt_service="avformat">
+    <property name="resource">/Users/azamat/Code/hf/melt-skill/skills/mlt-video/references/examples/_assets/red_3s.mp4</property>
+  </producer>
+
+  <!-- Background track (track 0) -->
+  <playlist id="track_bg">
+    <entry producer="bg" in="0" out="239"/>
+  </playlist>
+
+  <!-- Title-only track (track 1): title appears 0..59, then blank -->
+  <playlist id="track_title">
+    <entry producer="title" in="0" out="59"/>
+    <blank length="180"/>
+  </playlist>
+
+  <!-- Clips track (track 2): blank during title, then clips back-to-back -->
+  <playlist id="track_clips">
+    <blank length="60"/>
+    <entry producer="blue" in="0" out="89"/>
+    <entry producer="red" in="0" out="89"/>
+  </playlist>
+
+  <tractor id="main">
+    <multitrack>
+      <track producer="track_bg"/>
+      <track producer="track_title"/>
+      <track producer="track_clips"/>
+    </multitrack>
+    <!-- Reframe the horizontal clips onto the 9:16 canvas (letterbox: fit width, center vertically) -->
+    <transition mlt_service="qtblend" in="60" out="239" a_track="0" b_track="2">
+      <property name="rect">0/27%:100%x45%:100</property>
+      <property name="distort">0</property>
+    </transition>
+  </tractor>
+</mlt>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt>
+  <profile description="1080p30" width="1920" height="1080"
+           frame_rate_num="30" frame_rate_den="1" progressive="1"
+           sample_aspect_num="1" sample_aspect_den="1"
+           display_aspect_num="16" display_aspect_den="9"
+           colorspace="709"/>
+  <producer id="A" mlt_service="avformat">
+    <property name="resource">/Users/azamat/Code/hf/melt-skill/skills/mlt-video/references/examples/_assets/blue_3s.mp4</property>
+  </producer>
+  <producer id="A" mlt_service="avformat">
+    <property name="resource">/nonexistent/path/missing.mp4</property>
+  </producer>
+  <playlist id="main">
+    <entry producer="B"/>
+  </playlist>
+  <tractor id="t">
+    <multitrack>
+      <track producer="main"/>
+      <track producer="main"/>
+    </multitrack>
+    <transition mlt_service="composite" in="0" out="29" a_track="0" b_track="0"/>
+  </tractor>
+</mlt>

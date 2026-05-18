@@ -1,0 +1,11 @@
+{
+  "melt_version": "melt 7.38.0",
+  "counts": {
+    "producers": 28,
+    "filters": 428,
+    "transitions": 7,
+    "consumers": 11,
+    "profiles": 76,
+    "links": 283
+  }
+}
