@@ -28,10 +28,10 @@
 
   <!-- Source clips (16:9 horizontal -> will be reframed to 9:16) -->
   <producer id="blue" mlt_service="avformat">
-    <property name="resource">/Users/azamat/Code/hf/melt-skill/skills/mlt-video/references/examples/_assets/blue_3s.mp4</property>
+    <property name="resource">../../skills/mlt-video/references/examples/_assets/blue_3s.mp4</property>
   </producer>
   <producer id="red" mlt_service="avformat">
-    <property name="resource">/Users/azamat/Code/hf/melt-skill/skills/mlt-video/references/examples/_assets/red_3s.mp4</property>
+    <property name="resource">../../skills/mlt-video/references/examples/_assets/red_3s.mp4</property>
   </producer>
 
   <!-- Background track (track 0) -->

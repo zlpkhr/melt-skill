@@ -92,7 +92,7 @@ main() {
   command -v xmllint >/dev/null 2>&1 && xmllint --version 2>&1 | head -1 || log "xmllint not present (optional)"
 
   log "--- quick test render ---"
-  out="/tmp/mlt_skill_install_test.mp4"
+  out="$(mktemp -t mlt_skill_install_test_XXXXXXXX).mp4"
   rm -f "$out"
   melt color:#1f3a5f out=29 -consumer avformat:"$out" vcodec=libx264 acodec=aac crf=23 2>&1 | tail -3
   if [ -f "$out" ] && [ "$(wc -c < "$out")" -gt 1000 ]; then
