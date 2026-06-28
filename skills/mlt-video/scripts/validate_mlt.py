@@ -116,6 +116,17 @@ def validate_ids(root: ET.Element, errors: list[str]) -> dict[str, ET.Element]:
     return ids
 
 
+def _get_prop(el: ET.Element, name: str) -> str | None:
+    """Return a property value from attribute or child <property> element."""
+    val = el.get(name)
+    if val is not None:
+        return val
+    p = el.find(f"./property[@name='{name}']")
+    if p is not None and p.text:
+        return p.text.strip()
+    return None
+
+
 def _suggest(needle: str, haystack: list[str], n: int = 3) -> list[str]:
     import difflib
     return difflib.get_close_matches(needle, haystack, n=n, cutoff=0.4)
@@ -160,28 +171,15 @@ DEPRECATED_SERVICES = {
 
 def validate_deprecated(root: ET.Element, warnings: list[str]) -> None:
     for el in root.iter():
-        svc = el.get("mlt_service")
-        if not svc:
-            svc_p = el.find("./property[@name='mlt_service']")
-            if svc_p is not None and svc_p.text:
-                svc = svc_p.text.strip()
+        svc = _get_prop(el, "mlt_service")
         if svc and svc in DEPRECATED_SERVICES:
             warnings.append(f"<{el.tag} mlt_service={svc!r}> is deprecated — {DEPRECATED_SERVICES[svc]}")
 
 
 def validate_transitions(root: ET.Element, errors: list[str]) -> None:
     for tr in root.iter("transition"):
-        a = tr.get("a_track")
-        b = tr.get("b_track")
-        # a_track/b_track may also live in <property name="a_track">...</property>
-        if a is None:
-            a_p = tr.find("./property[@name='a_track']")
-            if a_p is not None and a_p.text:
-                a = a_p.text.strip()
-        if b is None:
-            b_p = tr.find("./property[@name='b_track']")
-            if b_p is not None and b_p.text:
-                b = b_p.text.strip()
+        a = _get_prop(tr, "a_track")
+        b = _get_prop(tr, "b_track")
         if a is not None and b is not None:
             try:
                 if int(a) == int(b):

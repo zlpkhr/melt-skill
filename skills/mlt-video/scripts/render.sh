@@ -12,13 +12,11 @@
 
 set -euo pipefail
 
-if [ $# -lt 1 ]; then
-  echo "usage: $0 <project.mlt> [out_path]" >&2
-  exit 2
-fi
+# shellcheck source=_render_lib.sh
+source "$(dirname "$0")/_render_lib.sh"
 
-INPUT="$1"
-OUT="${2:-$(basename "${INPUT%.mlt}").mp4}"
+parse_render_args "$0" "$@"
+OUT="${OUT:-$(basename "${INPUT%.mlt}").mp4}"
 
 VCODEC="${VCODEC:-libx264}"
 ACODEC="${ACODEC:-aac}"
@@ -27,30 +25,9 @@ PRESET="${PRESET:-medium}"
 PIX_FMT="${PIX_FMT:-yuv420p}"
 AB="${AB:-192k}"
 
-if [ ! -f "$INPUT" ]; then
-  echo "error: project not found: $INPUT" >&2
-  exit 1
-fi
-
-if ! command -v melt >/dev/null 2>&1; then
-  echo "error: melt not installed. See SKILL.md Installation section." >&2
-  exit 1
-fi
-
-# Validate first (skip if validator missing)
-if [ -x "$(dirname "$0")/validate_mlt.py" ]; then
-  python3 "$(dirname "$0")/validate_mlt.py" "$INPUT" --warn-only || true
-fi
-
-INPUT_ABS="$(cd "$(dirname "$INPUT")" && pwd)/$(basename "$INPUT")"
-OUT_ABS="${OUT}"
-case "$OUT_ABS" in
-  /*) ;;
-  *) OUT_ABS="$(pwd)/$OUT_ABS" ;;
-esac
-
-# Run melt from the project's directory so relative resource paths resolve.
-cd "$(dirname "$INPUT_ABS")"
+check_prerequisites
+run_validation
+resolve_paths
 
 echo "rendering: $INPUT_ABS -> $OUT_ABS (vcodec=$VCODEC, crf=$CRF, preset=$PRESET)"
 melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
@@ -63,5 +40,4 @@ melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
   movflags=+faststart \
   -progress
 
-echo "done: $OUT"
-ls -lh "$OUT"
+print_done
