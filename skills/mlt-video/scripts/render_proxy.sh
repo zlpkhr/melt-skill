@@ -36,7 +36,7 @@ esac
 cd "$(dirname "$INPUT_ABS")"
 
 echo "rendering proxy: $INPUT_ABS -> $OUT_ABS"
-melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
+if ! melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
   vcodec=libx264 \
   acodec=aac \
   crf=28 \
@@ -44,7 +44,15 @@ melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
   pix_fmt=yuv420p \
   s=854x480 \
   ab=128k \
-  -progress
+  -progress; then
+  echo "error: melt proxy render failed" >&2
+  exit 1
+fi
+
+if [ ! -f "$OUT_ABS" ]; then
+  echo "error: proxy render produced no output file: $OUT_ABS" >&2
+  exit 1
+fi
 
 echo "done: $OUT"
-ls -lh "$OUT"
+ls -lh "$OUT_ABS"

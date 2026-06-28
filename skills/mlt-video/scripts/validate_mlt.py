@@ -187,7 +187,7 @@ def validate_transitions(root: ET.Element, errors: list[str]) -> None:
                 if int(a) == int(b):
                     errors.append(f"transition has a_track == b_track == {a}; must differ")
             except ValueError:
-                pass
+                errors.append(f"transition has non-integer track index: a_track={a!r}, b_track={b!r}")
 
 
 def main() -> int:
