@@ -6,7 +6,7 @@
            display_aspect_num="16" display_aspect_den="9"
            colorspace="709"/>
   <producer id="A" mlt_service="avformat">
-    <property name="resource">/Users/azamat/Code/hf/melt-skill/skills/mlt-video/references/examples/_assets/blue_3s.mp4</property>
+    <property name="resource">../../skills/mlt-video/references/examples/_assets/blue_3s.mp4</property>
   </producer>
   <producer id="A" mlt_service="avformat">
     <property name="resource">/nonexistent/path/missing.mp4</property>

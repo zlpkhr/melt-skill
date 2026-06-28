@@ -13,7 +13,7 @@ if [ $# -lt 1 ]; then
 fi
 
 INPUT="$1"
-OUT="${2:-/tmp/$(basename "${INPUT%.mlt}")_proxy.mp4}"
+OUT="${2:-$(mktemp -t "$(basename "${INPUT%.mlt}")_proxy_XXXXXXXX").mp4}"
 
 if [ ! -f "$INPUT" ]; then
   echo "error: project not found: $INPUT" >&2
