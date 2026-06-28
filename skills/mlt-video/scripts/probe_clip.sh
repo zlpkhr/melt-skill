@@ -25,8 +25,14 @@ if ! command -v ffprobe >/dev/null 2>&1; then
 fi
 
 # Get the first video stream's info as JSON
-video_json="$(ffprobe -v error -select_streams v:0 -show_streams -show_format -of json "$INPUT" 2>/dev/null || true)"
-audio_json="$(ffprobe -v error -select_streams a:0 -show_streams -of json "$INPUT" 2>/dev/null || true)"
+if ! video_json="$(ffprobe -v error -select_streams v:0 -show_streams -show_format -of json "$INPUT" 2>&1)"; then
+  echo "warning: ffprobe could not read video stream from $INPUT" >&2
+  video_json=""
+fi
+if ! audio_json="$(ffprobe -v error -select_streams a:0 -show_streams -of json "$INPUT" 2>&1)"; then
+  echo "warning: ffprobe could not read audio stream from $INPUT" >&2
+  audio_json=""
+fi
 
 python3 - <<EOF
 import json, sys
@@ -45,7 +51,8 @@ rfr = vs.get("r_frame_rate", "0/1")
 try:
     num, den = rfr.split("/")
     fps = float(num) / float(den) if float(den) else 0
-except Exception:
+except (ValueError, ZeroDivisionError) as exc:
+    print(f"warning: could not parse r_frame_rate {rfr!r}: {exc}", file=sys.stderr)
     fps = 0
 
 # frame count: prefer nb_frames if present, else duration*fps

@@ -37,10 +37,12 @@ TYPE_SINGULAR = {
 
 
 def run(cmd: list[str]) -> str:
-    try:
-        return subprocess.run(cmd, capture_output=True, text=True, check=False).stdout
-    except FileNotFoundError:
-        return ""
+    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        print(f"warning: command {cmd!r} exited with code {result.returncode}", file=sys.stderr)
+        if result.stderr:
+            print(f"  stderr: {result.stderr.strip()}", file=sys.stderr)
+    return result.stdout
 
 
 def list_items(melt: str, kind: str) -> list[str]:
@@ -109,13 +111,16 @@ def main() -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    version = run([args.melt, "--version"]).splitlines()[0] if shutil.which(args.melt) else "unknown"
+    version_lines = run([args.melt, "--version"]).splitlines()
+    version = version_lines[0] if version_lines else "unknown"
 
     types = [t.strip() for t in args.types.split(",") if t.strip()]
     summary = {"melt_version": version, "counts": {}}
 
     for kind in types:
         items = list_items(args.melt, kind)
+        if not items:
+            print(f"warning: no items found for {kind}; melt -query {kind} returned nothing", file=sys.stderr)
         print(f"{kind}: {len(items)} items")
         records = []
         for name in items:

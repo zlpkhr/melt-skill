@@ -39,7 +39,9 @@ fi
 
 # Validate first (skip if validator missing)
 if [ -x "$(dirname "$0")/validate_mlt.py" ]; then
-  python3 "$(dirname "$0")/validate_mlt.py" "$INPUT" --warn-only || true
+  if ! python3 "$(dirname "$0")/validate_mlt.py" "$INPUT" --warn-only; then
+    echo "warning: MLT validation script failed" >&2
+  fi
 fi
 
 INPUT_ABS="$(cd "$(dirname "$INPUT")" && pwd)/$(basename "$INPUT")"
@@ -53,7 +55,7 @@ esac
 cd "$(dirname "$INPUT_ABS")"
 
 echo "rendering: $INPUT_ABS -> $OUT_ABS (vcodec=$VCODEC, crf=$CRF, preset=$PRESET)"
-melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
+if ! melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
   vcodec="$VCODEC" \
   acodec="$ACODEC" \
   crf="$CRF" \
@@ -61,7 +63,15 @@ melt "$(basename "$INPUT_ABS")" -consumer avformat:"$OUT_ABS" \
   pix_fmt="$PIX_FMT" \
   ab="$AB" \
   movflags=+faststart \
-  -progress
+  -progress; then
+  echo "error: melt render failed" >&2
+  exit 1
+fi
+
+if [ ! -f "$OUT_ABS" ]; then
+  echo "error: render produced no output file: $OUT_ABS" >&2
+  exit 1
+fi
 
 echo "done: $OUT"
-ls -lh "$OUT"
+ls -lh "$OUT_ABS"
